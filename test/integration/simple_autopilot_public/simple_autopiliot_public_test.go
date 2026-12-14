@@ -26,11 +26,12 @@ import (
 
 func TestSimpleAutopilotPublic(t *testing.T) {
 	bpt := tft.NewTFBlueprintTest(t,
-		tft.WithRetryableTerraformErrors(testutils.RetryableTransientErrors, 3, 2*time.Minute),
+		tft.WithParallelism(testutils.DefaultTerraformParallelism),
+		tft.WithRetryableTerraformErrors(testutils.RetryableTransientErrors, testutils.RetriesOnTransientErrors, 2*time.Minute),
 	)
 
 	bpt.DefineVerify(func(assert *assert.Assertions) {
-		bpt.DefaultVerify(assert)
+		testutils.TGKEVerify(t, bpt, assert)
 
 		projectId := bpt.GetStringOutput("project_id")
 		location := bpt.GetStringOutput("location")
@@ -48,14 +49,14 @@ func TestSimpleAutopilotPublic(t *testing.T) {
 			"location",
 			"privateClusterConfig.enablePrivateEndpoint",
 			"privateClusterConfig.enablePrivateNodes",
-			"addonsConfig.horizontalPodAutoscaling",
-			"addonsConfig.httpLoadBalancing",
-			"addonsConfig.kubernetesDashboard.disabled",
-			"addonsConfig.networkPolicyConfig.disabled",
+			"nodePoolDefaults.nodeConfigDefaults.gcfsConfig.enabled",
+			"addonsConfig.dnsCacheConfig.enabled",
+			"addonsConfig.gcePersistentDiskCsiDriverConfig.enabled",
 			"addonsConfig.rayOperatorConfig.enabled",
 			"addonsConfig.rayOperatorConfig.rayClusterLoggingConfig.enabled",
 			"addonsConfig.rayOperatorConfig.rayClusterMonitoringConfig.enabled",
-			"nodePoolDefaults.nodeConfigDefaults.gcfsConfig.enabled",
+			"addonsConfig.kubernetesDashboard.disabled",
+			"addonsConfig.networkPolicyConfig.disabled",
 		}
 		for _, pth := range validateJSONPaths {
 			g.JSONEq(assert, op, pth)

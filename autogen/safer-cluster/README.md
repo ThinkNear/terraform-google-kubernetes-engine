@@ -10,8 +10,8 @@ The module fixes a set of parameters to values suggested in the
 [GKE hardening guide](https://cloud.google.com/kubernetes-engine/docs/how-to/hardening-your-cluster),
 the CIS framework, and other best practices.
 
-The motivation for each setting, and its relation to harderning guides or other recommendations
-is outline in `main.tf` as comments over individual settings. When security-relevant settings
+The motivation for each setting, and its relation to hardening guides or other recommendations
+is outlined in `main.tf` as comments over individual settings. When security-relevant settings
 are available for configuration, recommendations on their settings are documented in the `variables.tf` file.
 
 ## Project Setup and Cloud IAM policy for GKE
@@ -22,7 +22,7 @@ are available for configuration, recommendations on their settings are documente
     not need to communicate with each other (e.g., dev and prod instances of the
     same application) should be placed in different clusters.
 
-    -   This approach will limit the blast radius of errors. An security problem
+    -   This approach will limit the blast radius of errors. A security problem
         in dev shouldn't impact production data.
 
 -   If applications need to communicate (e.g., a frontend system calling
@@ -31,8 +31,8 @@ are available for configuration, recommendations on their settings are documente
 
     -   Placing them in the same cluster will provide fast network
         communication, and the different namespaces will be configured to
-        provide some administrative isolation. Istio will be used to encrypt and
-        control communication between applications.
+        provide some administrative isolation. Cloud Service Mesh can be used to
+        encrypt and control communication between applications.
 
 -   We suggest to store user or business data persistently in managed storage
     services that are inventoried and controlled by centralized teams.
@@ -172,8 +172,8 @@ You can add the following binding to the `myproduct-prod` project.
 
 ```
 - members:
-  role: roles/container.clusterViewer`
-  - group:<produdct team group>
+  role: roles/container.clusterViewer
+  - group:<product team group>
   - group:<cluster team group>
 ```
 
@@ -190,10 +190,10 @@ For simplicity, we suggest using `roles/container.admin` and
 ```
 - members:
   role: roles/container.admin
-  - group:<oncall for cluster tean>
+  - group:<oncall for cluster team>
 - members:
   role: roles/compute.admin
-  - group:<oncall for cluster tean>
+  - group:<oncall for cluster team>
 ```
 
 <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

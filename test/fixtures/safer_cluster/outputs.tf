@@ -36,7 +36,8 @@ output "master_kubernetes_version" {
 }
 
 output "kubernetes_endpoint" {
-  value = module.example.kubernetes_endpoint
+  value     = module.example.kubernetes_endpoint
+  sensitive = true
 }
 
 output "client_token" {
@@ -55,6 +56,3 @@ output "service_account" {
   value       = module.example.service_account
 }
 
-output "explicit_k8s_version" {
-  value = module.example.explicit_k8s_version
-}

@@ -14,7 +14,8 @@
     },
     "networkPolicyConfig": {
       "disabled": true
-    }
+    },
+    "nodeReadinessConfig": {}
   },
   "autopilot": {},
   "autoscaling": {
@@ -108,7 +109,8 @@
     "diskType": "pd-balanced",
     "imageType": "COS_CONTAINERD",
     "kubeletConfig": {
-      "insecureKubeletReadonlyPortEnabled": false
+      "insecureKubeletReadonlyPortEnabled": false,
+      "maxParallelImagePulls": 2
     },
     "loggingConfig": {
       "variantConfig": {
@@ -159,6 +161,10 @@
         "machineType": "e2-medium",
         "metadata": {
           "disable-legacy-endpoints": "true"
+        },
+        "nodeImageConfig": {
+          "image": "NODE_IMAGE",
+          "imageProject": "gke-node-images"
         },
         "oauthScopes": [
           "https://www.googleapis.com/auth/userinfo.email",
@@ -211,12 +217,17 @@
         "minNodeCount": 1
       },
       "config": {
+        "bootDisk": {
+          "diskType": "pd-standard",
+          "sizeGb": "100"
+        },
         "diskSizeGb": 100,
         "diskType": "pd-standard",
         "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V2",
         "imageType": "COS_CONTAINERD",
         "kubeletConfig": {
-          "insecureKubeletReadonlyPortEnabled": false
+          "insecureKubeletReadonlyPortEnabled": false,
+          "maxParallelImagePulls": 2
         },
         "labels": {
           "cluster_name": "CLUSTER_NAME",
@@ -233,6 +244,10 @@
           "disable-legacy-endpoints": "true",
           "node_pool": "default-node-pool"
         },
+        "nodeImageConfig": {
+          "image": "NODE_IMAGE",
+          "imageProject": "gke-node-images"
+        },
         "oauthScopes": [
           "https://www.googleapis.com/auth/cloud-platform"
         ],
@@ -247,7 +262,7 @@
           "gke-CLUSTER_NAME",
           "gke-CLUSTER_NAME-default-node-pool"
         ],
-        "windowsNodeConfig" : {},
+        "windowsNodeConfig": {},
         "workloadMetadataConfig": {
           "mode": "GKE_METADATA"
         }

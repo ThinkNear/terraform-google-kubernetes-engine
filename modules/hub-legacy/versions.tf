@@ -20,14 +20,14 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = "< 7"
+      version = ">= 5.0.0, < 9"
     }
     google-beta = {
       source  = "hashicorp/google-beta"
-      version = "< 7"
+      version = ">= 5.0.0, < 9"
     }
   }
   provider_meta "google" {
-    module_name = "blueprints/terraform/terraform-google-kubernetes-engine:hub/v36.3.0"
+    module_name = "blueprints/terraform/terraform-google-kubernetes-engine:hub/v47.1.0"
   }
 }

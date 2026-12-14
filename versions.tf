@@ -21,11 +21,11 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = ">= 6.14.0, < 7"
+      version = ">= 7.39.0, < 9"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.10"
+      version = ">= 2.10, < 4"
     }
     random = {
       source  = "hashicorp/random"
@@ -33,6 +33,6 @@ terraform {
     }
   }
   provider_meta "google" {
-    module_name = "blueprints/terraform/terraform-google-kubernetes-engine/v36.3.0"
+    module_name = "blueprints/terraform/terraform-google-kubernetes-engine/v47.1.0"
   }
 }

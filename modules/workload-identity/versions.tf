@@ -21,15 +21,15 @@ terraform {
   required_providers {
     google = {
       source  = "hashicorp/google"
-      version = ">= 5.12.0, < 7"
+      version = ">= 5.12.0, < 9"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.13"
+      version = ">= 2.10, < 4"
     }
   }
 
   provider_meta "google" {
-    module_name = "blueprints/terraform/terraform-google-kubernetes-engine:workload-identity/v36.3.0"
+    module_name = "blueprints/terraform/terraform-google-kubernetes-engine:workload-identity/v47.1.0"
   }
 }

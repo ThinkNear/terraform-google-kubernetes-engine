@@ -74,16 +74,25 @@ module "gke" {
   // allows for network policy logging of allowed and denied requests to Pods.
   datapath_provider = var.datapath_provider
 
+  // Allow egress NetworkPolicies to match on fully qualified domain names.
+  enable_fqdn_network_policy = var.enable_fqdn_network_policy
+
+  // Allow CiliumClusterwideNetworkPolicy resources (requires Dataplane V2).
+  enable_cilium_clusterwide_network_policy = var.enable_cilium_clusterwide_network_policy
+
   maintenance_start_time = var.maintenance_start_time
   maintenance_end_time   = var.maintenance_end_time
   maintenance_recurrence = var.maintenance_recurrence
   maintenance_exclusions = var.maintenance_exclusions
 
+  maintenance_disruption_budget = var.maintenance_disruption_budget
+
   // We suggest removing the default node pool, as it cannot be modified without
   // destroying the cluster.
   remove_default_node_pool = true
   // If removing the default node pool, initial_node_count should be at least 1.
-  initial_node_count = (var.initial_node_count == 0) ? 1 : var.initial_node_count
+  initial_node_count     = (var.initial_node_count == 0) ? 1 : var.initial_node_count
+  skip_default_node_pool = var.skip_default_node_pool
 
   node_pools                 = var.node_pools
   windows_node_pools         = var.windows_node_pools
@@ -136,6 +145,7 @@ module "gke" {
   // We enable private endpoints to limit exposure.
   enable_private_endpoint       = var.enable_private_endpoint
   deploy_using_private_endpoint = true
+  private_endpoint_subnetwork   = var.private_endpoint_subnetwork
 
   // Private nodes better control public exposure, and reduce
   // the ability of nodes to reach to the Internet without
@@ -144,19 +154,18 @@ module "gke" {
 
   master_global_access_enabled = true
 
-  master_ipv4_cidr_block = var.master_ipv4_cidr_block
-
-  // Istio is recommended for pod-to-pod communications.
-  istio      = var.istio
-  istio_auth = var.istio_auth
+  master_ipv4_cidr_block = var.private_endpoint_subnetwork != null ? null : var.master_ipv4_cidr_block
 
   cloudrun = var.cloudrun
 
   dns_cache = var.dns_cache
 
 
-  config_connector        = var.config_connector
-  gke_backup_agent_config = var.gke_backup_agent_config
+  config_connector                            = var.config_connector
+  gke_backup_agent_config                     = var.gke_backup_agent_config
+  enable_secret_manager_addon                 = var.enable_secret_manager_addon
+  enable_secret_sync                          = var.enable_secret_sync
+  enable_managed_machine_learning_diagnostics = var.enable_managed_machine_learning_diagnostics
 
   cluster_dns_provider = var.cluster_dns_provider
 
@@ -187,6 +196,9 @@ module "gke" {
   // Sandbox can also provide increased protection in other cases, at some performance cost.
   sandbox_enabled = var.sandbox_enabled
 
+  // Agent Sandbox runs untrusted agent workloads in isolated, gVisor-backed sandboxes.
+  agent_sandbox_enabled = var.agent_sandbox_enabled
+
   // Intranode Visibility enables you to capture flow logs for traffic between pods and create FW rules that apply to traffic between pods.
   enable_intranode_visibility = var.enable_intranode_visibility
 
@@ -204,6 +216,7 @@ module "gke" {
 
   gce_pd_csi_driver    = var.gce_pd_csi_driver
   filestore_csi_driver = var.filestore_csi_driver
+  gcs_fuse_csi_driver  = var.gcs_fuse_csi_driver
 
   notification_config_topic = var.notification_config_topic
 
@@ -218,4 +231,6 @@ module "gke" {
   // Enabling security posture
   security_posture_mode               = var.security_posture_mode
   security_posture_vulnerability_mode = var.security_posture_vulnerability_mode
+
+  user_managed_keys_config = var.user_managed_keys_config
 }

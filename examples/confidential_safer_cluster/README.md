@@ -10,6 +10,7 @@ with confidential nodes enabled and database encrypted with KMS key.
 |------|-------------|------|---------|:--------:|
 | project\_id | The project ID to host the cluster in. | `string` | n/a | yes |
 | region | The region to host the cluster in. | `string` | `"us-central1"` | no |
+| zones | The zones to host the cluster in. | `list(string)` | `[]` | no |
 
 ## Outputs
 
@@ -18,7 +19,6 @@ with confidential nodes enabled and database encrypted with KMS key.
 | ca\_certificate | The cluster ca certificate (base64 encoded). |
 | client\_token | The bearer token for auth. |
 | cluster\_name | Cluster name. |
-| explicit\_k8s\_version | Explicit version used for cluster creation. |
 | keyring | The name of the keyring. |
 | kms\_key\_name | KMS Key Name. |
 | kubernetes\_endpoint | The cluster endpoint. |

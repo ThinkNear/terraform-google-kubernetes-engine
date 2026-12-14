@@ -65,7 +65,6 @@
       },
       "enablePublicEndpoint": true,
       "enabled": true,
-      "privateEndpoint": "10.0.0.2",
       "publicEndpoint": "KUBERNETES_ENDPOINT"
     }
   },
@@ -145,7 +144,7 @@
     }
   },
   "monitoringService": "monitoring.googleapis.com/kubernetes",
-  "name": "node-pool-cluster-RANDOM_STRING",
+  "name": "CLUSTER_NAME",
   "network": "cft-gke-test-RANDOM_STRING",
   "networkConfig": {
     "defaultSnatStatus": {},
@@ -176,8 +175,8 @@
       "enableIntegrityMonitoring": true
     },
     "tags": [
-      "gke-node-pool-cluster-RANDOM_STRING",
-      "gke-node-pool-cluster-RANDOM_STRING-default-pool",
+      "gke-CLUSTER_NAME",
+      "gke-CLUSTER_NAME-default-pool",
       "all-node-example",
       "pool-01-example"
     ],
@@ -219,13 +218,13 @@
           "https://www.googleapis.com/auth/userinfo.email",
           "https://www.googleapis.com/auth/cloud-platform"
         ],
-        "serviceAccount": "NODE_SERVICE_ACCOUNT",
+        "serviceAccount": "SERVICE_ACCOUNT",
         "shieldedInstanceConfig": {
           "enableIntegrityMonitoring": true
         },
         "tags": [
-          "gke-node-pool-cluster-RANDOM_STRING",
-          "gke-node-pool-cluster-RANDOM_STRING-default-pool",
+          "gke-CLUSTER_NAME",
+          "gke-CLUSTER_NAME-default-pool",
           "all-node-example",
           "pool-01-example"
         ],
@@ -250,7 +249,7 @@
         "podRange": "cft-gke-test-pods-RANDOM_STRING"
       },
       "podIpv4CidrSize": 24,
-      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/node-pool-cluster-RANDOM_STRING/nodePools/default-pool",
+      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/CLUSTER_NAME/nodePools/default-pool",
       "status": "RUNNING",
       "upgradeSettings": {
         "maxSurge": 1,
@@ -267,7 +266,7 @@
       "config": {
         "diskSizeGb": 100,
         "diskType": "pd-standard",
-        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V1",
+        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V2",
         "imageType": "COS_CONTAINERD",
         "machineType": "e2-medium",
         "metadata": {
@@ -303,7 +302,7 @@
       },
       "placementPolicy": {},
       "podIpv4CidrSize": 24,
-      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/node-pool-cluster-RANDOM_STRING/nodePools/nap-e2-medium-1d469r1p",
+      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/CLUSTER_NAME/nodePools/nap-e2-medium-1d469r1p",
       "status": "RUNNING",
       "upgradeSettings": {
         "maxSurge": 1,
@@ -325,7 +324,7 @@
         "imageType": "COS_CONTAINERD",
         "labels": {
           "all-pools-example": "true",
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "node_pool": "pool-01",
           "pool-01-example": "true"
         },
@@ -333,7 +332,11 @@
           "sysctls": {
             "net.core.netdev_max_backlog": "10000",
             "net.core.rmem_max": "10000"
-          }
+          },
+          "hugepages": {
+            "hugepageSize2m": "2"
+          },
+          "transparentHugepageEnabled": "TRANSPARENT_HUGEPAGE_ENABLED_ALWAYS"
         },
         "loggingConfig": {
           "variantConfig": {
@@ -342,7 +345,7 @@
         },
         "machineType": "e2-medium",
         "metadata": {
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "disable-legacy-endpoints": "false",
           "node_pool": "pool-01",
           "shutdown-script": "kubectl --kubeconfig=/var/lib/kubelet/kubeconfig drain --force=true --ignore-daemonsets=true --delete-local-data \"$HOSTNAME\""
@@ -350,13 +353,13 @@
         "oauthScopes": [
           "https://www.googleapis.com/auth/cloud-platform"
         ],
-        "serviceAccount": "NODE_SERVICE_ACCOUNT",
+        "serviceAccount": "SERVICE_ACCOUNT",
         "shieldedInstanceConfig": {
           "enableIntegrityMonitoring": true
         },
         "tags": [
-          "gke-node-pool-cluster-RANDOM_STRING",
-          "gke-node-pool-cluster-RANDOM_STRING-pool-01",
+          "gke-CLUSTER_NAME",
+          "gke-CLUSTER_NAME-pool-01",
           "all-node-example",
           "pool-01-example"
         ],
@@ -394,7 +397,7 @@
         "podRange": "cft-gke-test-pods-RANDOM_STRING"
       },
       "podIpv4CidrSize": 24,
-      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/node-pool-cluster-RANDOM_STRING/nodePools/pool-01",
+      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/CLUSTER_NAME/nodePools/pool-01",
       "status": "RUNNING",
       "upgradeSettings": {
         "maxSurge": 1,
@@ -404,15 +407,14 @@
     {
       "autoscaling": {
         "enabled": true,
-        "locationPolicy": "BALANCED",
-        "maxNodeCount": 2,
-        "minNodeCount": 1
+        "locationPolicy": "ANY",
+        "totalMaxNodeCount": 2
       },
       "config": {
         "accelerators": [
           {
             "acceleratorCount": "1",
-            "acceleratorType": "nvidia-tesla-p4",
+            "acceleratorType": "nvidia-l4",
             "gpuDriverInstallationConfig": {
               "gpuDriverVersion": "DEFAULT"
             }
@@ -420,39 +422,43 @@
         ],
         "diskSizeGb": 30,
         "diskType": "pd-standard",
-        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V1",
+        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V2",
         "imageType": "COS_CONTAINERD",
         "labels": {
           "all-pools-example": "true",
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "node_pool": "pool-02"
         },
         "linuxNodeConfig": {
           "sysctls": {
             "net.core.netdev_max_backlog": "10000"
-          }
+          },
+          "hugepages": {
+            "hugepageSize2m": "1"
+          },
+          "transparentHugepageEnabled": "TRANSPARENT_HUGEPAGE_ENABLED_NEVER"
         },
         "loggingConfig": {
           "variantConfig": {
             "variant": "DEFAULT"
           }
         },
-        "machineType": "n1-standard-2",
+        "machineType": "g2-standard-4",
         "metadata": {
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "disable-legacy-endpoints": "false",
           "node_pool": "pool-02"
         },
         "oauthScopes": [
           "https://www.googleapis.com/auth/cloud-platform"
         ],
-        "serviceAccount": "NODE_SERVICE_ACCOUNT",
+        "serviceAccount": "SERVICE_ACCOUNT",
         "shieldedInstanceConfig": {
           "enableIntegrityMonitoring": true
         },
         "tags": [
-          "gke-node-pool-cluster-RANDOM_STRING",
-          "gke-node-pool-cluster-RANDOM_STRING-pool-02",
+          "gke-CLUSTER_NAME",
+          "gke-CLUSTER_NAME-pool-02",
           "all-node-example"
         ],
         "taints": [
@@ -472,7 +478,6 @@
           "mode": "GKE_METADATA"
         }
       },
-      "initialNodeCount": 1,
       "locations": [
         "europe-west4-b"
       ],
@@ -488,7 +493,7 @@
         "podRange": "cft-gke-test-pods-RANDOM_STRING"
       },
       "podIpv4CidrSize": 24,
-      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/node-pool-cluster-RANDOM_STRING/nodePools/pool-02",
+      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/CLUSTER_NAME/nodePools/pool-02",
       "status": "RUNNING",
       "upgradeSettings": {
         "maxSurge": 1,
@@ -499,7 +504,7 @@
       "config": {
         "diskSizeGb": 100,
         "diskType": "pd-standard",
-        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V1",
+        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V2",
         "imageType": "COS_CONTAINERD",
         "kubeletConfig": {
           "cpuCfsQuota": true,
@@ -509,23 +514,27 @@
         },
         "labels": {
           "all-pools-example": "true",
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "node_pool": "pool-03",
           "sandbox.gke.io/runtime": "gvisor"
         },
         "linuxNodeConfig": {
           "sysctls": {
             "net.core.netdev_max_backlog": "20000"
-          }
+          },
+          "hugepages": {
+            "hugepageSize2m": "1"
+          },
+          "transparentHugepageEnabled": "TRANSPARENT_HUGEPAGE_ENABLED_NEVER"
         },
         "loggingConfig": {
           "variantConfig": {
             "variant": "DEFAULT"
           }
         },
-        "machineType": "n1-standard-2",
+        "machineType": "n2-standard-2",
         "metadata": {
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "disable-legacy-endpoints": "false",
           "node_pool": "pool-03"
         },
@@ -535,13 +544,13 @@
         "sandboxConfig": {
           "type": "GVISOR"
         },
-        "serviceAccount": "NODE_SERVICE_ACCOUNT",
+        "serviceAccount": "SERVICE_ACCOUNT",
         "shieldedInstanceConfig": {
           "enableIntegrityMonitoring": true
         },
         "tags": [
-          "gke-node-pool-cluster-RANDOM_STRING",
-          "gke-node-pool-cluster-RANDOM_STRING-pool-03",
+          "gke-CLUSTER_NAME",
+          "gke-CLUSTER_NAME-pool-03",
           "all-node-example"
         ],
         "taints": [
@@ -580,7 +589,7 @@
         "podRange": "test"
       },
       "podIpv4CidrSize": 24,
-      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/node-pool-cluster-RANDOM_STRING/nodePools/pool-03",
+      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/CLUSTER_NAME/nodePools/pool-03",
       "status": "RUNNING",
       "upgradeSettings": {
         "maxSurge": 1,
@@ -596,17 +605,24 @@
       "config": {
         "diskSizeGb": 100,
         "diskType": "pd-standard",
-        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V1",
+        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V2",
         "imageType": "COS_CONTAINERD",
+        "kubeletConfig": {
+          "insecureKubeletReadonlyPortEnabled": false
+        },
         "labels": {
           "all-pools-example": "true",
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "node_pool": "pool-04"
         },
         "linuxNodeConfig": {
           "sysctls": {
             "net.core.netdev_max_backlog": "10000"
-          }
+          },
+          "hugepages": {
+            "hugepageSize2m": "1"
+          },
+          "transparentHugepageEnabled": "TRANSPARENT_HUGEPAGE_ENABLED_NEVER"
         },
         "loggingConfig": {
           "variantConfig": {
@@ -615,7 +631,7 @@
         },
         "machineType": "e2-medium",
         "metadata": {
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "disable-legacy-endpoints": "false",
           "node_pool": "pool-04"
         },
@@ -625,13 +641,13 @@
         "reservationAffinity": {
           "consumeReservationType": "NO_RESERVATION"
         },
-        "serviceAccount": "NODE_SERVICE_ACCOUNT",
+        "serviceAccount": "SERVICE_ACCOUNT",
         "shieldedInstanceConfig": {
           "enableIntegrityMonitoring": true
         },
         "tags": [
-          "gke-node-pool-cluster-RANDOM_STRING",
-          "gke-node-pool-cluster-RANDOM_STRING-pool-04",
+          "gke-CLUSTER_NAME",
+          "gke-CLUSTER_NAME-pool-04",
           "all-node-example"
         ],
         "taints": [
@@ -670,11 +686,10 @@
       "queuedProvisioning": {
         "enabled": true
       },
-      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/node-pool-cluster-RANDOM_STRING/nodePools/pool-04",
+      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/CLUSTER_NAME/nodePools/pool-04",
       "status": "RUNNING",
       "upgradeSettings": {
-        "maxSurge": 1,
-        "strategy": "SURGE"
+        "strategy": "SHORT_LIVED"
       }
     },
     {
@@ -689,27 +704,33 @@
           "enableNestedVirtualization": true
         },
         "diskSizeGb": 100,
-        "diskType": "pd-standard",
-        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V1",
+        "diskType": "pd-balanced",
+        "effectiveCgroupMode": "EFFECTIVE_CGROUP_MODE_V2",
         "imageType": "COS_CONTAINERD",
         "labels": {
           "all-pools-example": "true",
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "node_pool": "pool-05"
         },
         "linuxNodeConfig": {
           "sysctls": {
             "net.core.netdev_max_backlog": "10000"
-          }
+          },
+          "hugepages": {
+            "hugepageSize2m": "1",
+            "hugepageSize1g": "2"
+          },
+          "transparentHugepageEnabled": "TRANSPARENT_HUGEPAGE_ENABLED_NEVER",
+          "transparentHugepageDefrag": "TRANSPARENT_HUGEPAGE_DEFRAG_ALWAYS"
         },
         "loggingConfig": {
           "variantConfig": {
             "variant": "DEFAULT"
           }
         },
-        "machineType": "n1-standard-2",
+        "machineType": "c3-standard-4",
         "metadata": {
-          "cluster_name": "node-pool-cluster-RANDOM_STRING",
+          "cluster_name": "CLUSTER_NAME",
           "disable-legacy-endpoints": "false",
           "node_pool": "pool-05"
         },
@@ -721,8 +742,8 @@
           "enableIntegrityMonitoring": true
         },
         "tags": [
-          "gke-node-pool-cluster-RANDOM_STRING",
-          "gke-node-pool-cluster-RANDOM_STRING-pool-05",
+          "gke-CLUSTER_NAME",
+          "gke-CLUSTER_NAME-pool-05",
           "all-node-example"
         ],
         "taints": [
@@ -754,7 +775,7 @@
         "podRange": "cft-gke-test-pods-RANDOM_STRING"
       },
       "podIpv4CidrSize": 24,
-      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/node-pool-cluster-RANDOM_STRING/nodePools/pool-05",
+      "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/CLUSTER_NAME/nodePools/pool-05",
       "status": "RUNNING",
       "upgradeSettings": {
         "maxSurge": 1,
@@ -766,7 +787,6 @@
     "pubsub": {}
   },
   "privateClusterConfig": {
-    "privateEndpoint": "10.0.0.2",
     "publicEndpoint": "KUBERNETES_ENDPOINT"
   },
   "rbacBindingConfig": {
@@ -783,12 +803,11 @@
     "mode": "DISABLED",
     "vulnerabilityMode": "VULNERABILITY_DISABLED"
   },
-  "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/node-pool-cluster-RANDOM_STRING",
+  "selfLink": "https://container.googleapis.com/v1/projects/PROJECT_ID/locations/europe-west4/clusters/CLUSTER_NAME",
   "servicesIpv4Cidr": "192.168.64.0/18",
   "shieldedNodes": {
     "enabled": true
   },
-  "status": "RUNNING",
   "subnetwork": "cft-gke-test-RANDOM_STRING",
   "verticalPodAutoscaling": {},
   "workloadIdentityConfig": {

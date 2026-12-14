@@ -32,7 +32,6 @@ output "name" {
     * to be up.
     */
     google_container_cluster.primary,
-    google_container_node_pool.pools,
   ]
 }
 
@@ -59,6 +58,7 @@ output "zones" {
 output "endpoint" {
   description = "Cluster endpoint"
   value       = local.cluster_endpoint
+  sensitive   = true
   depends_on = [
     /* Nominally, the endpoint is populated as soon as it is known to Terraform.
     * However, the cluster may not be in a usable state yet.  Therefore any
@@ -67,7 +67,6 @@ output "endpoint" {
     * to be up.
     */
     google_container_cluster.primary,
-    google_container_node_pool.pools,
   ]
 }
 
@@ -82,7 +81,6 @@ output "endpoint_dns" {
     * to be up.
     */
     google_container_cluster.primary,
-    google_container_node_pool.pools,
   ]
 }
 

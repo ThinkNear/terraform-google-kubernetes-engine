@@ -26,9 +26,23 @@ provider "kubernetes" {
   cluster_ca_certificate = base64decode(module.gke.ca_certificate)
 }
 
+resource "google_tags_tag_key" "key" {
+  parent     = "projects/${var.project_id}"
+  short_name = "key${var.cluster_name_suffix}"
+  purpose    = "GCE_FIREWALL"
+  purpose_data = {
+    network = "${var.project_id}/${var.network}"
+  }
+}
+
+resource "google_tags_tag_value" "value" {
+  parent     = google_tags_tag_key.key.id
+  short_name = "value${var.cluster_name_suffix}"
+}
+
 module "gke" {
   source  = "terraform-google-modules/kubernetes-engine/google//modules/beta-public-cluster"
-  version = "~> 36.0"
+  version = "~> 47.0"
 
   project_id                        = var.project_id
   name                              = "${local.cluster_type}-cluster${var.cluster_name_suffix}"
@@ -47,6 +61,10 @@ module "gke" {
   logging_variant                   = "MAX_THROUGHPUT"
   dns_allow_external_traffic        = true
 
+  resource_manager_tags = {
+    "${var.project_id}/${google_tags_tag_key.key.short_name}" = google_tags_tag_value.value.short_name
+  }
+
   node_pools = [
     {
       name            = "pool-01"
@@ -58,21 +76,23 @@ module "gke" {
       logging_variant = "DEFAULT"
     },
     {
-      name              = "pool-02"
-      machine_type      = "n1-standard-2"
-      min_count         = 1
-      max_count         = 2
-      local_ssd_count   = 0
-      disk_size_gb      = 30
-      disk_type         = "pd-standard"
-      accelerator_count = 1
-      accelerator_type  = "nvidia-tesla-p4"
-      auto_repair       = false
-      service_account   = var.compute_engine_service_account
+      name               = "pool-02"
+      machine_type       = "g2-standard-4"
+      initial_node_count = 0
+      total_min_count    = 0
+      total_max_count    = 2
+      location_policy    = "ANY"
+      local_ssd_count    = 0
+      disk_size_gb       = 30
+      disk_type          = "pd-standard"
+      accelerator_count  = 1
+      accelerator_type   = "nvidia-l4"
+      auto_repair        = false
+      service_account    = var.compute_engine_service_account
     },
     {
       name                                   = "pool-03"
-      machine_type                           = "n1-standard-2"
+      machine_type                           = "n2-standard-2"
       node_locations                         = "${var.region}-b,${var.region}-c"
       autoscaling                            = false
       node_count                             = 2
@@ -92,18 +112,22 @@ module "gke" {
       min_count           = 0
       service_account     = var.compute_engine_service_account
       queued_provisioning = true
+      strategy            = "SHORT_LIVED"
     },
     {
       name                         = "pool-05"
-      machine_type                 = "n1-standard-2"
+      disk_type                    = "pd-balanced"
+      machine_type                 = "c3-standard-4"
       node_count                   = 1
       enable_nested_virtualization = true
     },
     {
-      name          = "pool-06"
-      node_count    = 1
-      machine_type  = "n1-highmem-96"
-      node_affinity = "{\"key\": \"compute.googleapis.com/node-group-name\", \"operator\": \"IN\", \"values\": [\"${google_compute_node_group.soletenant-nodes.name}\"]}"
+      name               = "pool-06"
+      initial_node_count = 0
+      min_count          = 0
+      max_count          = 1
+      machine_type       = "c2-standard-30"
+      node_affinity      = "{\"key\": \"compute.googleapis.com/node-group-name\", \"operator\": \"IN\", \"values\": [\"${google_compute_node_group.soletenant-nodes.name}\"]}"
     },
   ]
 
@@ -161,8 +185,25 @@ module "gke" {
   }
 
   node_pools_cgroup_mode = {
-    all     = "CGROUP_MODE_V1"
-    pool-01 = "CGROUP_MODE_V2"
+    all = "CGROUP_MODE_V2"
+  }
+
+  node_pools_hugepage_size_2m = {
+    all     = "1"
+    pool-01 = "2"
+  }
+
+  node_pools_hugepage_size_1g = {
+    pool-05 = "2"
+  }
+
+  node_pools_transparent_hugepage_enabled = {
+    all     = "TRANSPARENT_HUGEPAGE_ENABLED_NEVER"
+    pool-01 = "TRANSPARENT_HUGEPAGE_ENABLED_ALWAYS"
+  }
+
+  node_pools_transparent_hugepage_defrag = {
+    pool-05 = "TRANSPARENT_HUGEPAGE_DEFRAG_ALWAYS"
   }
 }
 
@@ -170,13 +211,13 @@ resource "google_compute_node_template" "soletenant-tmpl" {
   name   = "soletenant-tmpl-${var.cluster_name_suffix}"
   region = var.region
 
-  node_type = "n1-node-96-624"
+  node_type = "c2-node-60-240"
 }
 
 resource "google_compute_node_group" "soletenant-nodes" {
   name = "soletenant-node-group-${var.cluster_name_suffix}"
   zone = var.zones[0]
 
-  initial_size  = 1
+  initial_size  = 0
   node_template = google_compute_node_template.soletenant-tmpl.id
 }

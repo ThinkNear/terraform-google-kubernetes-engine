@@ -38,20 +38,8 @@ provider "kubernetes" {
   cluster_ca_certificate = base64decode(module.gke.ca_certificate)
 }
 
-// A random valid k8s version is retrived
-// to specify as an explicit version.
-data "google_container_engine_versions" "current" {
-  project  = var.project_id
-  location = var.region
-}
-
 data "google_project" "main" {
   project_id = var.project_id
-}
-
-resource "random_shuffle" "version" {
-  input        = data.google_container_engine_versions.current.valid_master_versions
-  result_count = 1
 }
 
 resource "google_kms_crypto_key_iam_member" "main" {
@@ -60,14 +48,24 @@ resource "google_kms_crypto_key_iam_member" "main" {
   member        = "serviceAccount:service-${data.google_project.main.number}@compute-system.iam.gserviceaccount.com"
 }
 
+resource "time_sleep" "wait_for_kms_iam" {
+  create_duration = "45s"
+
+  depends_on = [
+    google_kms_crypto_key_iam_member.main,
+    google_kms_crypto_key_iam_member.sm_sa_encrypter_decrypter,
+  ]
+}
+
 module "gke" {
   source  = "terraform-google-modules/kubernetes-engine/google//modules/safer-cluster"
-  version = "~> 36.0"
+  version = "~> 47.0"
 
   project_id                 = var.project_id
   name                       = "${local.cluster_type}-cluster-${random_string.suffix.result}"
   regional                   = true
   region                     = var.region
+  zones                      = var.zones
   network                    = module.gcp-network.network_name
   subnetwork                 = local.subnet_names[index(module.gcp-network.subnets_names, local.subnet_name)]
   ip_range_pods              = local.pods_range_name
@@ -75,11 +73,10 @@ module "gke" {
   master_ipv4_cidr_block     = "172.16.0.0/28"
   add_cluster_firewall_rules = true
   firewall_inbound_ports     = ["9443", "15017"]
-  kubernetes_version         = random_shuffle.version.result[0]
-  release_channel            = "UNSPECIFIED"
   deletion_protection        = false
   enable_private_endpoint    = true
   enable_confidential_nodes  = true
+  depends_on                 = [time_sleep.wait_for_kms_iam]
 
   master_authorized_networks = [
     {

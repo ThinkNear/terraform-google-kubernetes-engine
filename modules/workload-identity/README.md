@@ -73,7 +73,7 @@ module "my-app-workload-identity" {
 An existing Kubernetes service account can optionally be used.
 
 ```hcl
-resource "kubernetes_service_account" "preexisting" {
+resource "kubernetes_service_account_v1" "preexisting" {
   metadata {
     name      = "preexisting-sa"
     namespace = "prod"
@@ -85,8 +85,8 @@ module "my-app-workload-identity" {
   use_existing_k8s_sa = true
   cluster_name        = "my-k8s-cluster-name"
   location            = "my-k8s-cluster-location"
-  name                = kubernetes_service_account.preexisting.metadata[0].name
-  namespace           = kubernetes_service_account.preexisting.metadata[0].namespace
+  name                = kubernetes_service_account_v1.preexisting.metadata[0].name
+  namespace           = kubernetes_service_account_v1.preexisting.metadata[0].namespace
   project_id          = var.project_id
 }
 ```
@@ -134,9 +134,65 @@ This approach is required when managing multiple clusters. Omitting this step ca
 ```shell
 Error: Get "http://localhost/api/v1/namespaces/default/serviceaccounts/your-service-account": dial tcp [::1]:80: connect: connection refused
 │
-│   with module.your_workload_identity.kubernetes_service_account.main[0],
-│   on .terraform/modules/your_workload_identity/modules/workload-identity/main.tf line 50, in resource "kubernetes_service_account" "main":
-│   50: resource "kubernetes_service_account" "main" {
+│   with module.your_workload_identity.kubernetes_service_account_v1.main[0],
+│   on .terraform/modules/your_workload_identity/modules/workload-identity/main.tf line 52, in resource "kubernetes_service_account_v1" "main":
+│   52: resource "kubernetes_service_account_v1" "main" {
+```
+
+## Upgrading from 44.2.0 or earlier
+
+Since 44.3.0 the Kubernetes service account is `kubernetes_service_account_v1.main`. Before that it was `kubernetes_service_account.main`. The `hashicorp/kubernetes` provider does not implement `MoveResourceState` for this resource type, so Terraform cannot move the state by itself ([#2616](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2616)).
+
+If you set `use_existing_k8s_sa = true`, the module does not manage the Kubernetes service account and you do not need to do anything.
+
+> **Warning:** If your state still has the old address and you apply without migrating it, Terraform deletes the old service account and creates a new one with the same name as two independent changes. The create can run first and fail with an "already exists" error, so a second apply is needed. The new service account also gets a new UID, which invalidates the Workload Identity tokens bound to it on running pods until the kubelet refreshes them or the pods restart.
+
+To keep the existing object, change the type in the state before you plan. Pause any automated Terraform runs for this configuration while you do this.
+
+1. Pull the state and write a changed copy, then review the diff:
+
+   ```bash
+   (
+     set -e
+     umask 077
+     terraform state pull > state.tfstate
+     jq --arg mod 'module.workload_identity' '
+       def target:
+         .mode == "managed"
+         and .type == "kubernetes_service_account"
+         and .name == "main"
+         and (.module == $mod or (.module // "" | startswith($mod + "[")));
+       if ([.resources[] | select(target)] | length) == 0 then
+         error("no matching kubernetes_service_account.main resources found for " + $mod)
+       else
+         .resources |= map(if target then .type = "kubernetes_service_account_v1" else . end)
+         | .serial += 1
+       end
+     ' state.tfstate > state.new.tfstate
+   ) && diff -u <(jq . state.tfstate) state.new.tfstate
+   ```
+
+   Set `mod` to the address of your module call as `terraform state list` shows it, without the trailing `["key"]` part, for example `module.env["prod"].module.wi`. The `startswith` check picks up calls that use `count` or `for_each`. The diff should only change `type` on the matching resources and increase `serial` by one. Both resource types have the same schema, so changing the type is enough.
+
+2. Push the changed state:
+
+   ```bash
+   terraform state push state.new.tfstate
+   ```
+
+3. Run `terraform plan` and check that it does not replace the service account.
+
+4. Delete the local state copies:
+
+   ```bash
+   rm -f state.tfstate state.new.tfstate
+   ```
+
+You can also move one service account at a time:
+
+```bash
+terraform state rm 'module.workload_identity.kubernetes_service_account.main[0]'
+terraform import 'module.workload_identity.kubernetes_service_account_v1.main[0]' my-namespace/my-service-account
 ```
 
 <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

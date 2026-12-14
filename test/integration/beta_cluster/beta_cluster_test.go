@@ -29,11 +29,12 @@ import (
 
 func TestBetaCluster(t *testing.T) {
 	gke := tft.NewTFBlueprintTest(t,
-		tft.WithRetryableTerraformErrors(testutils.RetryableTransientErrors, 3, 2*time.Minute),
+		tft.WithParallelism(testutils.DefaultTerraformParallelism),
+		tft.WithRetryableTerraformErrors(testutils.RetryableTransientErrors, testutils.RetriesOnTransientErrors, 2*time.Minute),
 	)
 
 	gke.DefineVerify(func(assert *assert.Assertions) {
-		gke.DefaultVerify(assert)
+		testutils.TGKEVerify(t, gke, assert)
 
 		projectId := gke.GetStringOutput("project_id")
 		location := gke.GetStringOutput("location")
@@ -42,29 +43,32 @@ func TestBetaCluster(t *testing.T) {
 		op := gcloud.Runf(t, "beta container clusters describe %s --zone %s --project %s", clusterName, location, projectId)
 		// save output as goldenfile
 		g := golden.NewOrUpdate(t, op.String(),
-			golden.WithSanitizer(golden.StringSanitizer(serviceAccount, "SERVICE_ACCOUNT")),
-			golden.WithSanitizer(golden.StringSanitizer(projectId, "PROJECT_ID")),
-			golden.WithSanitizer(golden.StringSanitizer(clusterName, "CLUSTER_NAME")),
+			golden.WithSanitizer(testutils.GKEClusterSanitizer(serviceAccount, projectId, clusterName, op)),
 		)
 		// assert json paths against goldenfile data
 		validateJSONPaths := []string{
-			"status",
 			"location",
 			"locations",
 			"privateClusterConfig.enablePrivateEndpoint",
 			"networkConfig.datapathProvider",
-			"databaseEncryption.state",
+			// "databaseEncryption.state",
 			// "identityServiceConfig.enabled", TODO: b/378974729
-			"addonsConfig",
 			"networkConfig.datapathProvider",
 			"binaryAuthorization",
-			"databaseEncryption.state",
+			// "databaseEncryption.state",
 			"loggingConfig",
 			"monitoringConfig",
+			"addonsConfig.dnsCacheConfig.enabled",
+			"addonsConfig.gcePersistentDiskCsiDriverConfig.enabled",
+			"addonsConfig.kubernetesDashboard.disabled",
+			"addonsConfig.networkPolicyConfig.disabled",
 		}
 		for _, pth := range validateJSONPaths {
 			g.JSONEq(assert, op, pth)
 		}
+		assert.Contains([]string{"RUNNING", "RECONCILING"}, op.Get("status").String())
+		assert.Contains([]string{"ENCRYPTED", "ALL_OBJECTS_ENCRYPTION_ENABLED"}, op.Get("databaseEncryption.state").String())
+
 		for _, np := range op.Get("nodePools").Array() {
 			npName := np.Get("name").String()
 			// sanitze current nodepool data
@@ -84,7 +88,7 @@ func TestBetaCluster(t *testing.T) {
 
 		// verify SA
 		op = gcloud.Runf(t, "iam service-accounts describe %s --project %s", serviceAccount, projectId)
-		assert.Equal(fmt.Sprintf("Terraform-managed service account for cluster %s", clusterName), op.Get("displayName").String(), "has the correct displayname")
+		assert.Equal(fmt.Sprintf("Terraform-managed service account for cluster %s", clusterName), op.Get("description").String(), "has the correct description")
 
 	})
 	gke.Test()

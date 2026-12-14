@@ -20,6 +20,8 @@ resource "random_id" "random_project_id_suffix" {
 
 locals {
   apis = [
+    "compute.googleapis.com",
+    "iam.googleapis.com",
     "cloudkms.googleapis.com",
     "cloudresourcemanager.googleapis.com",
     "container.googleapis.com",
@@ -31,17 +33,30 @@ locals {
     "logging.googleapis.com",
     "meshca.googleapis.com",
     "meshconfig.googleapis.com",
-    "cloudresourcemanager.googleapis.com",
     "monitoring.googleapis.com",
     "stackdriver.googleapis.com",
     "cloudtrace.googleapis.com",
-    "meshca.googleapis.com",
     "iamcredentials.googleapis.com",
     "gkeconnect.googleapis.com",
     "privateca.googleapis.com",
     "gkehub.googleapis.com",
     "cloudasset.googleapis.com"
   ]
+
+  per_module_services = {
+    gke-autopilot-cluster = [
+      "compute.googleapis.com",
+      "container.googleapis.com",
+    ],
+    gke-node-pool = [
+      "compute.googleapis.com",
+      "container.googleapis.com",
+    ],
+    gke-standard-cluster = [
+      "compute.googleapis.com",
+      "container.googleapis.com",
+    ],
+  }
 }
 
 module "gke-project-1" {
@@ -57,13 +72,15 @@ module "gke-project-1" {
   # due to https://github.com/hashicorp/terraform-provider-google/issues/9505 for AP
   default_service_account = "keep"
 
-  auto_create_network = true
+  deletion_policy = "DELETE"
+
+  auto_create_network = false
 
   activate_apis = local.apis
   activate_api_identities = [
     {
       api   = "container.googleapis.com"
-      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent"]
+      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent", "roles/resourcemanager.tagUser", "roles/resourcemanager.tagHoldAdmin"]
     },
   ]
 }
@@ -80,11 +97,15 @@ module "gke-project-2" {
   # due to https://github.com/hashicorp/terraform-provider-google/issues/9505 for AP
   default_service_account = "keep"
 
+  deletion_policy = "DELETE"
+
+  auto_create_network = false
+
   activate_apis = local.apis
   activate_api_identities = [
     {
       api   = "container.googleapis.com"
-      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent"]
+      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent", "roles/resourcemanager.tagUser", "roles/resourcemanager.tagHoldAdmin"]
     },
   ]
 }
@@ -102,7 +123,17 @@ module "gke-project-asm" {
   # due to https://github.com/hashicorp/terraform-provider-google/issues/9505 for AP
   default_service_account = "keep"
 
+  deletion_policy = "DELETE"
+
+  auto_create_network = false
+
   activate_apis = local.apis
+  activate_api_identities = [
+    {
+      api   = "container.googleapis.com"
+      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent", "roles/resourcemanager.tagUser", "roles/resourcemanager.tagHoldAdmin"]
+    },
+  ]
 }
 
 module "gke-project-fleet" {
@@ -117,6 +148,91 @@ module "gke-project-fleet" {
   # due to https://github.com/hashicorp/terraform-provider-google/issues/9505 for AP
   default_service_account = "keep"
 
+  deletion_policy = "DELETE"
+
+  auto_create_network = false
+
   activate_apis = local.apis
+  activate_api_identities = [
+    {
+      api   = "container.googleapis.com"
+      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent", "roles/resourcemanager.tagUser", "roles/resourcemanager.tagHoldAdmin"]
+    },
+  ]
+}
+
+module "gke-project-4" {
+  source  = "terraform-google-modules/project-factory/google"
+  version = "~> 18.0"
+
+  name              = "ci-gke-${random_id.random_project_id_suffix.hex}"
+  random_project_id = true
+  org_id            = var.org_id
+  folder_id         = var.folder_id
+  billing_account   = var.billing_account
+  # due to https://github.com/hashicorp/terraform-provider-google/issues/9505 for AP
+  default_service_account = "keep"
+
+  deletion_policy = "DELETE"
+
+  auto_create_network = false
+
+  activate_apis = local.apis
+  activate_api_identities = [
+    {
+      api   = "container.googleapis.com"
+      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent", "roles/resourcemanager.tagUser", "roles/resourcemanager.tagHoldAdmin"]
+    },
+  ]
+}
+
+module "gke-project-5" {
+  source  = "terraform-google-modules/project-factory/google"
+  version = "~> 18.0"
+
+  name              = "ci-gke-${random_id.random_project_id_suffix.hex}"
+  random_project_id = true
+  org_id            = var.org_id
+  folder_id         = var.folder_id
+  billing_account   = var.billing_account
+  # due to https://github.com/hashicorp/terraform-provider-google/issues/9505 for AP
+  default_service_account = "keep"
+
+  deletion_policy = "DELETE"
+
+  auto_create_network = false
+
+  activate_apis = local.apis
+  activate_api_identities = [
+    {
+      api   = "container.googleapis.com"
+      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent", "roles/resourcemanager.tagUser", "roles/resourcemanager.tagHoldAdmin"]
+    },
+  ]
+}
+
+module "gke-project-6" {
+  source  = "terraform-google-modules/project-factory/google"
+  version = "~> 18.0"
+
+  name              = "ci-gke-${random_id.random_project_id_suffix.hex}"
+  random_project_id = true
+  org_id            = var.org_id
+  folder_id         = var.folder_id
+  billing_account   = var.billing_account
+  # due to https://github.com/hashicorp/terraform-provider-google/issues/9505 for AP
+  default_service_account = "keep"
+
+  deletion_policy = "DELETE"
+
+  auto_create_network = false
+
+  activate_apis = local.apis
+  activate_api_identities = [
+    {
+      api   = "container.googleapis.com"
+      roles = ["roles/cloudkms.cryptoKeyEncrypterDecrypter", "roles/container.serviceAgent", "roles/resourcemanager.tagUser", "roles/resourcemanager.tagHoldAdmin"]
+    },
+  ]
 }
 

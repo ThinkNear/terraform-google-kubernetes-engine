@@ -6,6 +6,352 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Extending the adopted spec, each change should have a link to its corresponding pull request appended.
 
+## [47.1.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v47.0.0...v47.1.0) (2026-11-24)
+
+
+### Features
+
+* Add support for logging component KCP_VPA ([#2637](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2637)) ([793dd8d](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/793dd8d7562a48523ee3cdc312388296f5d10fdb))
+* expose enable_cilium_clusterwide_network_policy on safer-cluster modules ([#2705](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2705)) ([3830b0c](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/3830b0c1f94aebbb51c3952a4300fcfcc722f12f))
+* expose enable_secret_manager_addon on safer-cluster modules ([#2664](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2664)) ([042821a](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/042821a4302204d1fb2b19eb58da7558877c8c48))
+* support end_time_behavior on maintenance exclusions ([#2711](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2711)) ([80776bc](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/80776bcb3495416db0a8ce924a1a91e290aaf188))
+
+
+### Bug Fixes
+
+* network tags rejected on cluster create with only the default compute class enabled ([#2704](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2704)) ([8f6bccf](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/8f6bccf38ec1bf77e7313a81cc7342450a256e29))
+* reduce integration test flakiness and harden shadow firewall ordering ([#2709](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2709)) ([37a24e7](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/37a24e78b3fb5a5a29a14ba4466ad9672958e61b))
+* skip zonal GKE version lookup on regional clusters ([#2657](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2657)) ([889f5ae](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/889f5ae57ce5af5f888e7f6ac6848d3c55f65954))
+* use null checks for queued_provisioning and advanced_machine_features ([#2696](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2696)) ([d470131](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/d470131234bdc9403f85084324fc1a1a765032fb))
+* **workload-identity:** remove cross-type moved block ([#2712](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2712)) ([6ade0f4](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/6ade0f432fbb64ba7ba6e0ba4a3f680e9241692c))
+
+## [47.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v46.0.0...v47.0.0) (2026-10-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **TPG>=7.34:** Agent Sandbox support for Autopilot ([#2666](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2666))
+
+### Features
+
+* add agent_sandbox_enabled to safer-cluster modules ([#2683](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2683)) ([5deebf2](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/5deebf2af2bc1723daa9740bb383c7891ff2f363))
+* Add agent_sandbox_enabled variable to beta-public-cluster ([#2659](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2659)) ([bbe778c](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/bbe778c183dd25b7bb1ca98df4793e22cefc999f))
+* add enable_fqdn_network_policy to safer cluster modules ([#2675](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2675)) ([6aef5ee](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/6aef5ee505469f7f6f91b2401ffe60a08f89e5fd))
+* **TPG>=7.34:** Agent Sandbox support for Autopilot ([#2666](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2666)) ([e9a9d33](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/e9a9d3347009003b4579c0b06bfd2f4f079ad70f))
+
+
+### Bug Fixes
+
+* allow explicitly disabling service external IPs ([#2644](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2644)) ([2543115](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/2543115aa6eb43b3776bcbc8c6ec7edc7fb084ea))
+
+## [46.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v45.0.0...v46.0.0) (2026-10-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* Preserve pool names when ForceNew inputs are unset ([#2653](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2653))
+* **deps:** Update Terraform Google Provider to v8 ([#2641](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2641))
+
+### Features
+
+* add single_process_oom_kill to node pool kubelet_config ([#2631](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2631)) ([35d8d08](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/35d8d084fe41e2489b86b1f79d13e3adfeb91565))
+* **deps:** Update Terraform Google Provider to v8 ([#2641](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2641)) ([bf549f5](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/bf549f598d2b8731d837c29ce98e8349f4c88504))
+
+
+### Bug Fixes
+
+* Preserve pool names when ForceNew inputs are unset ([#2653](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2653)) ([068af04](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/068af04e164ab3d0061d70b809ff603027e944b8))
+
+## [45.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v44.3.0...v45.0.0) (2026-08-27)
+
+
+### ⚠ BREAKING CHANGES
+
+* **TPG>=7.39:** add support for shutdown_grace_period_seconds and shutdown_grac… ([#2613](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2613))
+
+### Features
+
+* add pod_cidr_overprovision_config support ([#2594](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2594)) ([b1f2719](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/b1f2719ac4e57785ed6b7985e3df0d08c15c4910))
+* add support for managed machine learning diagnostics config ([#2634](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2634)) ([e1f99a3](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/e1f99a3caa095bd9ca1bf779106d9ac199c1758d))
+* **TPG>=7.39:** add support for shutdown_grace_period_seconds and shutdown_grac… ([#2613](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2613)) ([8091076](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/809107643ef596b4efd199f40c216ea420e005bf))
+
+
+### Bug Fixes
+
+* bump ip-masq-agent configmap to kubernetes_config_map_v1 ([#2627](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2627)) ([ae63c62](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/ae63c62bec157eb46d97568edb60413c83bee2fb))
+* make add_shadow_firewall_rules independent of add_cluster_firewall_rules ([#2617](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2617)) ([24236b3](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/24236b3134362cb114b02025db6cd5e93867cce9))
+
+## [44.3.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v44.2.0...v44.3.0) (2026-06-26)
+
+
+### Features
+
+* Add user_managed_keys_config support to GKE cluster modules ([#2603](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2603)) ([bd60cfe](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/bd60cfe05539fcf8100f6458c52b90210f6f1fa5))
+* expose dns_enable_k8s_tokens_via_dns for GKE DNS endpoint ([#2587](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2587)) ([59dbfdc](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/59dbfdcb5255c11e68c064b1af486beea4d4b62f))
+
+
+### Bug Fixes
+
+* avoid empty security_posture_config block ([#2593](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2593)) ([6997f1c](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/6997f1cd677c49dac1b750736e6218bd49ff5ade))
+* avoid master_global_access_config drift when private endpoint is disabled ([#2591](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2591)) ([94bdc6a](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/94bdc6a2e5529432bfebd3051cf660789ebeff5a))
+* prevent unnecessary node_pool_auto_config creation when cgroup mode is unset ([#2598](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2598)) ([2640d00](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/2640d0089ef31a52ad9e891e5609878378a86a94))
+* Replace deprecated kubernetes_service_account with kubernetes_service_account_v1 ([#2560](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2560)) ([9feedce](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/9feedcedc0afc98d97dc3b431f61fa5e32956443))
+
+## [44.2.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v44.1.0...v44.2.0) (2026-05-15)
+
+
+### Features
+
+* Add secret_sync_config support to all beta cluster modules ([#2573](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2573)) ([405c465](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/405c465d19281ac932429eba843cc57d1b84ddde))
+* allow configurable mode for secondary_boot_disk ([#2580](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2580)) ([45bf691](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/45bf691cd9c6e3e5181fafc37a873a457847cb06))
+
+## [44.1.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v44.0.0...v44.1.0) (2026-05-11)
+
+
+### Features
+
+* Add missing vpc connection for GKE Standard Cluster ([#2564](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2564)) ([a04f3ee](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/a04f3ee33444669aef536fb1b48704ceaf652700))
+
+
+### Bug Fixes
+
+* missing default_compute_class_enabled from safer-cluster ([#2548](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2548)) ([51b04ad](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/51b04ad058df6eb20ee75ccdeb6343e74822ca9f))
+* update Cgroup V2 transition ([#2575](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2575)) ([c383b04](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/c383b040c04e68cbaed076e16202e28809bb3771))
+
+## [44.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v43.0.0...v44.0.0) (2026-02-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* **TPG>=7.17:** add support for node_drain_config ([#2535](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2535))
+* **TPG>=7.10:** bump min google provider to 7.10 for network_tier_config support ([#2527](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2527))
+
+### Features
+
+* Add private endpoint subnetwork variable for safer cluster modules ([#2540](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2540)) ([ca18dbc](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/ca18dbcb4faa76e25ff4f5f09f9c6d4ca032bc80))
+* allow cluster creation without node pool ([#2520](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2520)) ([8b65cd7](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/8b65cd72d75321bff3d72cad5ce7b7f4130da52a))
+* **sa:** Adjustment to the SA description and reference to the member attribute ([#2518](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2518)) ([b4ac6d9](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/b4ac6d995aa4715fb5e8c06d0bfab22863544393))
+* **TPG>=7.17:** add support for node_drain_config ([#2535](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2535)) ([1f95a65](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/1f95a655a3bcc1b35f37bf9df8f598a8bedfbf06))
+
+
+### Bug Fixes
+
+* Add example for multi network configuration for gke-node-pool module ([#2514](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2514)) ([11193a5](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/11193a57ff04aa2aaf8f43a5159eb115f2df7e5e))
+* auto_provisioning_defaults not created when enable_default_compute_class=true and NAP disabled ([#2547](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2547)) ([8e7afd9](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/8e7afd90072f1aedabcd932566dec680409baf94))
+* **TPG>=7.10:** bump min google provider to 7.10 for network_tier_config support ([#2527](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2527)) ([04dc4af](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/04dc4af95f44be045c76c4ef8481bb8e21a0105b))
+
+## [43.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v42.0.0...v43.0.0) (2025-12-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove istio and kalm ([#2505](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2505))
+* add sensitive endpoint for TPG v7.14 ([#2509](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2509))
+
+### Features
+
+* add support for provisioned_iops and provisioned_throughput ([#2510](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2510)) ([4579c46](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/4579c46731c57d4f7f1a97b7a0abe375dc799169))
+* allow new hashicorp/kubernetes version 3.0.0 ([#2501](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2501)) ([841d889](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/841d8890c991e00f28e7d57a93ac62518a0ae61c))
+
+
+### Bug Fixes
+
+* add sensitive endpoint for TPG v7.14 ([#2509](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2509)) ([8d309be](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/8d309be741a498721ef5cafc5bac0634e6d67a42))
+* Adding output types to metadata.yaml for gke-standard-cluster ([#2492](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2492)) ([0d4b38a](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/0d4b38a8445ea79af36c5d506cd8be655ba41b4a))
+* **deps:** Update Terraform kubernetes to v3 ([#2504](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2504)) ([6c2d800](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/6c2d8003acd34bc4f02ca9b748892dc364391a10))
+* remove istio and kalm ([#2505](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2505)) ([c6947f3](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/c6947f36b4d6cf2915a8552ea571bf9df151dbf8))
+
+## [42.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v41.0.2...v42.0.0) (2025-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* making location field as required for standard cluster ([#2495](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2495))
+* **gke-node-pool:** module to allow List configurations for fields ([#2496](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2496))
+* support enabling default compute class in cluster autoscaler ([#2442](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2442))
+
+### Features
+
+* add auto_monitoring_config in GKE managed_prometheus ([#2420](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2420)) ([04c88e6](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/04c88e647f676f23530d6cbc43e38840592aa6d1))
+* add network tier configuration ([#2497](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2497)) ([873d39e](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/873d39ec26e835b7ca2c7b63082ca786f9138df4))
+* add support for transparent huge pages configs ([#2464](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2464)) ([8297521](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/8297521f91715f262919a85d9c51d1a13af1d1d9))
+* support enabling default compute class in cluster autoscaler ([#2442](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2442)) ([3569f13](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/3569f13ca21a2c2b4981cd708350962050ae330c))
+
+
+### Bug Fixes
+
+* additional_ip_ranges_config ([#2458](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2458)) ([839093c](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/839093c484f34c0276240bf8a299b2dc5f5602f6))
+* **gke-node-pool:** module to allow List configurations for fields ([#2496](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2496)) ([dc798c1](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/dc798c1dd7af055f1223915c949ac55cc23f89a4))
+* making location field as required for standard cluster ([#2495](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2495)) ([5f7d53c](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/5f7d53cd77dd593508856fd84472b7071bd7b779))
+
+## [41.0.2](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v41.0.1...v41.0.2) (2025-11-07)
+
+
+### Bug Fixes
+
+* updated the option for evaluation mode ([#2482](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2482)) ([3d577fb](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/3d577fb8936782bf40075434155743283e640878))
+
+## [41.0.1](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v41.0.0...v41.0.1) (2025-10-28)
+
+
+### Bug Fixes
+
+* Regex for network, subnetwork, CIDR block and Workload Pool in standard and autopilot cluster ([#2479](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2479)) ([4f47d6a](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/4f47d6a4b258300c64c1ae45191ec1b3b96d1ad2))
+
+## [41.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v40.0.0...v41.0.0) (2025-10-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **TPG>=7.0:** adding default_compute_class_enabled ([#2434](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2434))
+
+### Features
+
+* add support for anonymous_authentication_config ([#2436](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2436)) ([f27a2dd](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/f27a2ddab530a5952a3e3466174bac20623a5f71))
+* add support for NAP/autopilot resource manager tags ([#2447](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2447)) ([3a1945f](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/3a1945f75479af7e694ec5f1a32f5a61265f2e44))
+* **TPG>=7.0:** adding default_compute_class_enabled ([#2434](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2434)) ([b61584c](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/b61584c78076e6bf4dabdf5c2964f2ffcc6a9c77))
+
+
+### Bug Fixes
+
+* add required fields for GKE autopilot and standard cluster ([#2461](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2461)) ([a3da13d](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/a3da13d2dc773b574a1d7b71e406d0265a11d965))
+* syntax in main.tf for field cost_management_config ([#2466](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2466)) ([6a9b284](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/6a9b28408b342cfc423320b02f10cc96b9dad51b))
+* updated description in nodepool field ([#2471](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2471)) ([f43ad46](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/f43ad4686ac68f58024b72c04e7d716c1af1a971))
+
+## [40.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v39.0.0...v40.0.0) (2025-09-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* properly implement additional_ip_ranges_config ([#2451](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2451))
+* **deps:** Update Terraform terraform-google-modules/gcloud/google to v4 ([#2446](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2446))
+
+### Bug Fixes
+
+* **deps:** Update Terraform terraform-google-modules/gcloud/google to v4 ([#2446](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2446)) ([d30964c](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/d30964c496f5b33acb81762edfc33d41653ebf61))
+* properly implement additional_ip_ranges_config ([#2451](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2451)) ([57c366a](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/57c366a7de88a051a59e6a081b19e980cad899b9))
+
+## [39.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v38.1.0...v39.0.0) (2025-09-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **TPG >= 6.47:** add support for lustre csi driver ([#2433](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2433))
+* **TPG>=6.47:** add support for rbac_binding_config ([#2401](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2401))
+
+### Features
+
+* add enable_k8s_beta_apis support ([#2387](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2387)) ([090781d](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/090781d4edc596cafe8a4241ea3d068e851ff0c6))
+* add support for additional_pod_ranges_config ([#2435](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2435)) ([8b6a803](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/8b6a803b7c56574a13797aff892357326e9df0ad))
+* **TPG >= 6.47:** add support for lustre csi driver ([#2433](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2433)) ([b56546d](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/b56546d24fb83a0d34952f9b5d0fd97893fd4f8b))
+* **TPG>=6.47:** add support for rbac_binding_config ([#2401](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2401)) ([2c8b78d](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/2c8b78dd0acfa050fd7fdb020fce4ddc4b451c32))
+
+
+### Bug Fixes
+
+* Add the nodepool cgroup mode to the NAP config ([#2356](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2356)) ([eeaf95d](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/eeaf95d511a9cf500e45c1cd9c34d0e13482b0f3))
+* Avoid flapping network_tags when insecure_kubelet_readonly_port_enabled is non-null ([#2439](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2439)) ([0ffe3f9](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/0ffe3f9929f28e4d4b449fc32e67a5c30e0e12c0))
+* Make GKE components ADC compatible ([#2440](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2440)) ([74d37d8](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/74d37d8b2d489150acc839991719e0fb70f2ecdb))
+* typo in taint dynamic block in main.tf for gke-node-pools module ([#2424](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2424)) ([0848345](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/0848345a65b7f5192385d79410c4a98203045f70))
+
+## [38.1.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v38.0.1...v38.1.0) (2025-08-29)
+
+
+### Features
+
+* **deps:** Update Terraform Google Provider to v7 (major) ([#2425](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2425)) ([6967a8f](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/6967a8f2658073959a866b4b638c4e950802eb04))
+
+
+### Bug Fixes
+
+* note org support of Identity Service for GKE ([#2422](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2422)) ([893ba59](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/893ba597d38bef0bc6a47a5d2a37c802f7ce749d))
+
+## [38.0.1](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v38.0.0...v38.0.1) (2025-08-22)
+
+
+### Bug Fixes
+
+* **metadata:** update ADC roles and services per module ([#2414](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2414)) ([2a78f09](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/2a78f0967ca2442cd69934d6aa1149b09088d94b))
+
+## [38.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v37.1.0...v38.0.0) (2025-08-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* add data cache count ([#2404](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2404))
+* **TPG>=6.42:** add support for gke_auto_upgrade_config ([#2395](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2395))
+* add support for flex start ([#2386](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2386))
+* **TPG>=6.41:** add support performance_monitoring_unit ([#2391](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2391))
+* **TPG>=6.39:** Fleet app operator permissions custom roles ([#2377](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2377))
+
+### Features
+
+* add data cache count ([#2404](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2404)) ([85c0487](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/85c0487a8e96d9f77bab5108329c6d7582b392d3))
+* add support for cluster level total_egress_bandwidth_tier ([#2394](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2394)) ([1b69e34](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/1b69e34f83511f4e63d342439102acda59128c8f))
+* add support for flex start ([#2386](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2386)) ([c0c80e6](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/c0c80e6c5b97e235d76285ab49d2c5808f2d42af))
+* Simple GKE modules for ADC ([#2397](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2397)) ([1859b17](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/1859b172249ec604b0e6edc8bce3cb003f9f6603))
+* **TPG>=6.39:** Fleet app operator permissions custom roles ([#2377](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2377)) ([c008237](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/c008237839c4a29779f893f51baabdc92846b07a))
+* **TPG>=6.41:** add support performance_monitoring_unit ([#2391](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2391)) ([e5ade9c](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/e5ade9c674e5cc32022f51062ec5952eb3c2f5cb))
+* **TPG>=6.42:** add support for gke_auto_upgrade_config ([#2395](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2395)) ([19a0929](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/19a09296015c512794f13f4f6b821a4e67459870))
+
+
+### Bug Fixes
+
+* wrap cgroup_mode coalesce with try() to handle empty values ([#2396](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2396)) ([6148cb7](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/6148cb7c9f15dbcffbb895bae44a9c0cad6ad660))
+
+## [37.1.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v37.0.0...v37.1.0) (2025-07-17)
+
+
+### Features
+
+* add autopilot confidential nodes example ([#2289](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2289)) ([486d17a](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/486d17a5b4140144df84d9bcea47936ff2697831))
+* add ip_endpoints_enabled variable ([#2380](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2380)) ([9195380](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/919538078cce8a902b839a67c0482cac95c8113c))
+* add support for in_transit_encryption_config ([#2370](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2370)) ([e89d29b](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/e89d29ba706612c2f4f9dd253f4072cca5f5f156))
+* add support for max_run_duration ([#2374](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2374)) ([d80316b](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/d80316b964a8d46a30db6c2cf90b7e95335e3467))
+* add support for multi networking ([#2385](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2385)) ([e4223ac](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/e4223ac520212a56dc4cd26ce9f6977b1a16072c))
+* add support for windows config ([#2375](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2375)) ([6b9749f](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/6b9749fcb8f66a11be4497dc2049d31be245545d))
+* ip_range_services to optional value ([#1949](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/1949)) ([#2365](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2365)) ([b62bd0b](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/b62bd0bcd3a3910b4230e4d55f68299aa708badf))
+* **safer-cluster:** add support for gcs fuse csi driver ([#2384](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2384)) ([3028500](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/3028500023a828454a51136dc0a9f81d26e341c8))
+
+
+### Bug Fixes
+
+* remove default-pool beta gate for boot_disk_kms_key ([#2378](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2378)) ([b405ea5](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/b405ea51073d2b85e11bb409fb2cfcb08cedbacb))
+
+## [37.0.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v36.3.0...v37.0.0) (2025-06-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **autopilot:** remove ip-masq configmap ([#2364](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2364))
+* **TPG>=6.38:** bump hpa_profile to GA ([#2362](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2362))
+* **TPG>=6.36:** add storage_pools support ([#2326](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2326))
+* **TPG>=6.33:** allow update in-place for `enable_gvnic` and `enable_confidential_nodes` ([#2359](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2359))
+* **TPG>=6.28:** add support for disable_l4_lb_firewall_reconciliation ([#2338](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2338))
+* dns_allow_external_traffic on private clusters ([#2334](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2334))
+* **TPG>=6.27:** add support for HPA profile + logs ([#2323](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2323))
+
+### Features
+
+* add JOBSET to monitoring_enabled_components ([#2336](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2336)) ([e55529d](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/e55529db6df48075887b997702fdc993fc2406ee))
+* add local_ssd_encryption_mode ([#2328](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2328)) ([95171f6](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/95171f6f2b3c9ddd8e77dbd35a4b4741af2eef42))
+* add new kubelet params ([#2337](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2337)) ([17e1c71](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/17e1c71554f1a2658cac1efe845567f06c2c2462))
+* add support for hugepages_config ([#2223](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2223)) ([cf71718](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/cf717187dd54564fc384adc401771848c26cfb0d))
+* add tpu_topology and policy_name args in placement_policy ([#2363](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2363)) ([8fdfd20](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/8fdfd20b572528a635d91d0db2971213bdc29942))
+* **TPG>=6.27:** add support for HPA profile + logs ([#2323](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2323)) ([8e33d19](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/8e33d1952706137849b79f7b84cd8d3da85cec88))
+* **TPG>=6.28:** add support for disable_l4_lb_firewall_reconciliation ([#2338](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2338)) ([132a981](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/132a9819c75f2a2cf7d2835098f96732cb7f8ac6))
+* **TPG>=6.33:** allow update in-place for `enable_gvnic` and `enable_confidential_nodes` ([#2359](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2359)) ([380fa36](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/380fa36ab12ca9caf7937ab4722a98a0b6175128))
+* **TPG>=6.36:** add storage_pools support ([#2326](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2326)) ([85efdc1](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/85efdc1695812ddf077074db959d35db6501a00c))
+* **TPG>=6.38:** bump hpa_profile to GA ([#2362](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2362)) ([c80e88f](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/c80e88f2bc27882aa0448b6d4aa50492341d7265))
+
+
+### Bug Fixes
+
+* **autopilot:** remove ip-masq configmap ([#2364](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2364)) ([9dce230](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/9dce230539a2c2ddee452489d604df34006a625f))
+* dns_allow_external_traffic on private clusters ([#2334](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2334)) ([1c6ff12](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/1c6ff12b9c01fe77633bae942e9c8ff8ff38f17a))
+* Invalid index for `google_container_cluster.primary.private_cluster_config[0]` ([#2354](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2354)) ([552b3f4](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/552b3f46d861244f076159e7e16be9f80ba2d6b9))
+* support for SHORT_LIVED strategy ([#2352](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/issues/2352)) ([f3417b1](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/commit/f3417b125b537797f979028252a3b9555810e7fb))
+
 ## [36.3.0](https://github.com/terraform-google-modules/terraform-google-kubernetes-engine/compare/v36.2.0...v36.3.0) (2025-04-10)
 
 

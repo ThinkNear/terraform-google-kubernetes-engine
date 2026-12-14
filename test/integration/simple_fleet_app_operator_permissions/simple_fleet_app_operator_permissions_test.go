@@ -22,16 +22,19 @@ import (
 
 	"github.com/GoogleCloudPlatform/cloud-foundation-toolkit/infra/blueprint-test/pkg/gcloud"
 	"github.com/GoogleCloudPlatform/cloud-foundation-toolkit/infra/blueprint-test/pkg/tft"
+	"github.com/GoogleCloudPlatform/cloud-foundation-toolkit/infra/blueprint-test/pkg/utils"
 	"github.com/stretchr/testify/assert"
 	"github.com/terraform-google-modules/terraform-google-kubernetes-engine/test/integration/testutils"
+	"github.com/tidwall/gjson"
 )
 
 func TestSimpleFleetAppOperatorPermissions(t *testing.T) {
 	appOppT := tft.NewTFBlueprintTest(t,
-		tft.WithRetryableTerraformErrors(testutils.RetryableTransientErrors, 3, 2*time.Minute),
+		tft.WithParallelism(testutils.DefaultTerraformParallelism),
+		tft.WithRetryableTerraformErrors(testutils.RetryableTransientErrors, testutils.RetriesOnTransientErrors, 2*time.Minute),
 	)
 	appOppT.DefineVerify(func(assert *assert.Assertions) {
-		appOppT.DefaultVerify(assert)
+		testutils.TGKEVerify(t, appOppT, assert)
 
 		projectId := appOppT.GetStringOutput("project_id")
 		scopeId := "app-operator-team"
@@ -39,25 +42,67 @@ func TestSimpleFleetAppOperatorPermissions(t *testing.T) {
 		appOperatorPrincipal := fmt.Sprintf("serviceAccount:%s", appOperatorEmail)
 		scopeLevelRole := "roles/gkehub.scopeViewer"
 		projectLevelRole := "roles/gkehub.scopeViewerProjectLevel"
+		customAppOperatorEmail := fmt.Sprintf("custom-app-operator-id@%s.iam.gserviceaccount.com", projectId)
+		customAppOperatorPrincipal := fmt.Sprintf("serviceAccount:%s", customAppOperatorEmail)
+		customScopeLevelRole := "roles/gkehub.scopeViewer"
+		customProjectLevelRole := "roles/gkehub.scopeEditorProjectLevel"
 		logViewRole := "roles/logging.viewAccessor"
 		logViewContainerBucket := fmt.Sprintf("projects/%s/locations/global/buckets/fleet-o11y-scope-%s/views/fleet-o11y-scope-%s-k8s_container", projectId, scopeId, scopeId)
 		logViewPodBucket := fmt.Sprintf("projects/%s/locations/global/buckets/fleet-o11y-scope-%s/views/fleet-o11y-scope-%s-k8s_pod", projectId, scopeId, scopeId)
+		filterFormat := "\"bindings.members:%s\""
+		flattenOpt := "bindings[].members"
 
-		scopeRrbList := gcloud.Runf(t, "container fleet scopes rbacrolebindings list --scope %s --project %s", scopeId, projectId).String()
-		assert.Equal(strings.Contains(scopeRrbList, appOperatorEmail), true, "app operator email should be in the list of Scope RBAC Role Bindings")
+		utils.Poll(t, func() (bool, error) {
+			out, err := gcloud.RunCmdE(t, fmt.Sprintf("container fleet scopes rbacrolebindings list --scope %s --project %s", scopeId, projectId))
+			if err != nil {
+				return true, err
+			}
+			scopeRrbList := gjson.Parse(out).String()
+			if !strings.Contains(scopeRrbList, appOperatorEmail) || !strings.Contains(scopeRrbList, customAppOperatorEmail) {
+				return true, fmt.Errorf("waiting for Scope RBAC Role Bindings")
+			}
 
-		scopeIam := gcloud.Runf(t, "container fleet scopes get-iam-policy %s --project %s", scopeId, projectId).String()
-		assert.Equal(strings.Contains(scopeIam, appOperatorPrincipal), true, "app operator principal should be in the Scope IAM policy")
-		assert.Equal(strings.Contains(scopeIam, scopeLevelRole), true, "app operator Scope role should be in the Scope IAM policy")
+			out, err = gcloud.RunCmdE(t, fmt.Sprintf("container fleet scopes get-iam-policy %s --project %s --filter %s", scopeId, projectId, fmt.Sprintf(filterFormat, appOperatorPrincipal)))
+			if err != nil {
+				return true, err
+			}
+			scopeIam := gjson.Parse(out).String()
+			if !strings.Contains(scopeIam, scopeLevelRole) {
+				return true, fmt.Errorf("waiting for app operator Scope role in Scope IAM policy")
+			}
 
-		projectIam := gcloud.Runf(t, "projects get-iam-policy %s", projectId).String()
-		assert.Equal(strings.Contains(projectIam, appOperatorPrincipal), true, "app operator principal should be in the project IAM policy")
-		assert.Equal(strings.Contains(projectIam, projectLevelRole), true, "app operator Scope role should be in the project IAM policy")
-		assert.Equal(strings.Contains(projectIam, logViewRole), true, "app operator log view role should be in the project IAM policy")
-		assert.Equal(strings.Contains(projectIam, logViewContainerBucket), true, "app operator log view container bucket should be in the project IAM policy")
-		assert.Equal(strings.Contains(projectIam, logViewPodBucket), true, "app operator log view pod bucket should be in the project IAM policy")
+			out, err = gcloud.RunCmdE(t, fmt.Sprintf("container fleet scopes get-iam-policy %s --project %s --filter %s", scopeId, projectId, fmt.Sprintf(filterFormat, customAppOperatorPrincipal)))
+			if err != nil {
+				return true, err
+			}
+			customScopeIam := gjson.Parse(out).String()
+			if !strings.Contains(customScopeIam, customScopeLevelRole) {
+				return true, fmt.Errorf("waiting for custom app operator Scope role in Scope IAM policy")
+			}
+
+			out, err = gcloud.RunCmdE(t, fmt.Sprintf("projects get-iam-policy %s --filter %s --flatten %s", projectId, fmt.Sprintf(filterFormat, appOperatorPrincipal), flattenOpt))
+			if err != nil {
+				return true, err
+			}
+			projectIam := gjson.Parse(out).String()
+			if !strings.Contains(projectIam, projectLevelRole) || !strings.Contains(projectIam, logViewRole) ||
+				!strings.Contains(projectIam, logViewContainerBucket) || !strings.Contains(projectIam, logViewPodBucket) {
+				return true, fmt.Errorf("waiting for app operator project IAM policy")
+			}
+
+			out, err = gcloud.RunCmdE(t, fmt.Sprintf("projects get-iam-policy %s --filter %s --flatten %s", projectId, fmt.Sprintf(filterFormat, customAppOperatorPrincipal), flattenOpt))
+			if err != nil {
+				return true, err
+			}
+			customProjectIam := gjson.Parse(out).String()
+			if !strings.Contains(customProjectIam, customProjectLevelRole) || !strings.Contains(customProjectIam, logViewRole) ||
+				!strings.Contains(customProjectIam, logViewContainerBucket) || !strings.Contains(customProjectIam, logViewPodBucket) {
+				return true, fmt.Errorf("waiting for custom app operator project IAM policy")
+			}
+
+			return false, nil
+		}, 30, 10*time.Second)
 	})
 
 	appOppT.Test()
 }
-
